@@ -8,6 +8,9 @@
 // 表示回数・クリックがあった5本（population-growth-comparison-guide、centenarians-guide、
 // fertility-and-aging-guide、library-collection-usage-guide、protection-rate-comparison-guide）は、
 // 外さずに、内容の改善（体験コメント・手続きの説明の追加）で残す方針です。
+// 2026-12-06 AdSense「有用性の低いコンテンツ」却下対応で13本を追加（計33本）。
+// 追加分は、データの要約が中心で、ここにしかない価値（手続き案内・横断分析・読者の悩みの解決）に
+// つながらない記事。手続き系の姉妹記事がある場合は、そちらを残している。
 export const noindexArticles = {
   "aging-protection-rate-cross-guide": "高齢化率と保護率の掛け合わせ。分析のための分析",
   "three-indicator-cross-analysis-guide": "3指標の掛け合わせ。分析のための分析",
@@ -28,5 +31,18 @@ export const noindexArticles = {
   "population-650k-milestone-guide": "人口65万人の節目。人口の最新記事と内容が重なる",
   "elementary-school-students-guide": "小学生の人数。数字の要約が中心",
   "school-basic-survey-guide": "学校基本調査の数字の要約",
-  "funabashi-trivia-quiz": "クイズ。記事としての情報量が少ない"
+  "funabashi-trivia-quiz": "クイズ。記事としての情報量が少ない",
+  "employment-guide": "有効求人倍率は船橋市単独ではなく5市のハローワーク管内の数字。要約が中心",
+  "citizen-consultation-guide": "減少の理由は推測のみで特定できず。要約が中心",
+  "dog-registration-guide": "手続きの詳細は別記事（登録・注射の手続きガイド）で網羅。データの読み方のみ",
+  "gender-participation-guide": "数字の要約が中心。ダッシュボードで確認できる",
+  "bus-ridership-guide": "事業者別データの要約が中心。ダッシュボードで確認できる",
+  "life-sanitation-facilities-guide": "施設一覧の説明のみ。読者の具体的な悩みにつながらない",
+  "food-business-directory-guide": "施設一覧の説明のみ。読者の具体的な悩みにつながらない",
+  "voter-turnout-guide": "3選挙分の投票率の要約のみ。内容が薄い",
+  "welfare-households-guide": "数字の要約が中心。生活保護の流れの記事・保護率比較の記事と重なる",
+  "funabashi-must-know-facts-guide": "他記事のまとめのみ。独自の内容がない",
+  "funabashi-keiba-record-guide": "競馬の売上の話題。市民向けサイトの趣旨から外れる",
+  "why-funabashi-charm-guide": "他記事のまとめのみ。独自の内容がない",
+  "how-to-use-estat-guide": "e-Statの汎用的な使い方。船橋固有の内容ではない"
 };
