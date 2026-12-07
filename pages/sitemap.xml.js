@@ -20,6 +20,7 @@ const STATIC_PATHS = [
   "/rail-ridership",
   "/bus-ridership",
   "/childcare",
+  "/nursery-vacancy",
   "/chokai",
   "/food-businesses",
   "/life-sanitation",

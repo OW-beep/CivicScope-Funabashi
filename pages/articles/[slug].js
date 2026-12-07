@@ -13,6 +13,8 @@ import a8Banners from "../../data/a8Banners";
 import { searchRakutenItems } from "../../lib/rakuten";
 
 import OperatorNote from "../../components/OperatorNote";
+import OnlineApplicationBox from "../../components/OnlineApplicationBox";
+import { getOnlineApplication } from "../../data/onlineApplications";
 import ArticleBody, { extractHeadings } from "../../components/ArticleBody";
 import Breadcrumbs, { buildBreadcrumbJsonLd } from "../../components/Breadcrumbs";
 import { noindexArticles } from "../../data/noindexArticles";
@@ -109,6 +111,8 @@ export default function ArticlePage({ article, relatedArticles, affiliate }) {
 
         <KeyPoints points={article.tldr} className="mt-8" />
         <TableOfContents headings={headings} className="mt-6" />
+
+        <OnlineApplicationBox application={getOnlineApplication(article.slug)} />
 
         <div className="mt-10"><ArticleBody body={article.body} charts={article.charts} maps={article.maps} a8Banners={a8Banners} /></div>
 
