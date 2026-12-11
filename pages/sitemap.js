@@ -2,7 +2,7 @@ import Link from "next/link";
 import Seo from "../components/Seo";
 import Breadcrumbs, { buildBreadcrumbJsonLd } from "../components/Breadcrumbs";
 import { siteConfig } from "../data/siteConfig";
-import { articles, getAllTags, tagToSlug } from "../data/articles";
+import { getArticlesSortedByDate, getAllTags, tagToSlug } from "../data/articles";
 
 // 人が読むためのサイトマップ（検索エンジン用の /sitemap.xml とは別）。
 // どのページにも、サイト内の主なページから2〜3クリックで着けるようにするための一覧。
@@ -46,7 +46,8 @@ export async function getStaticProps() {
   const groups = getAllTags().map(({ tag }) => ({
     tag,
     tagSlug: tagToSlug(tag),
-    items: articles
+    // getArticlesSortedByDate は検索対象から外した記事を除くため、サイトマップにも出ない。
+    items: getArticlesSortedByDate()
       .filter((a) => a.tag === tag)
       .map((a) => ({ slug: a.slug, title: a.title }))
   }));

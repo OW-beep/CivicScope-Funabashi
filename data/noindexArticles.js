@@ -11,6 +11,8 @@
 // 2026-12-06 AdSense「有用性の低いコンテンツ」却下対応で13本を追加（計33本）。
 // 追加分は、データの要約が中心で、ここにしかない価値（手続き案内・横断分析・読者の悩みの解決）に
 // つながらない記事。手続き系の姉妹記事がある場合は、そちらを残している。
+// 2026-12-12 AdSense改善「信頼・鮮度」段階で第2弾6本を追加（計39本）。
+// 開催済みイベントの要約・まとめ型・一覧転載・豆知識型と、図書館2記事の統合元。
 export const noindexArticles = {
   "aging-protection-rate-cross-guide": "高齢化率と保護率の掛け合わせ。分析のための分析",
   "three-indicator-cross-analysis-guide": "3指標の掛け合わせ。分析のための分析",
@@ -44,5 +46,11 @@ export const noindexArticles = {
   "funabashi-must-know-facts-guide": "他記事のまとめのみ。独自の内容がない",
   "funabashi-keiba-record-guide": "競馬の売上の話題。市民向けサイトの趣旨から外れる",
   "why-funabashi-charm-guide": "他記事のまとめのみ。独自の内容がない",
-  "how-to-use-estat-guide": "e-Statの汎用的な使い方。船橋固有の内容ではない"
+  "how-to-use-estat-guide": "e-Statの汎用的な使い方。船橋固有の内容ではない",
+  "citizens-festival-station-data-guide": "開催済みイベント（2026年9月27日）の駅利用者数の要約。旬が過ぎたデータ要約",
+  "funabashi-3min-primer": "他記事のまとめ型。独自の内容が薄い",
+  "library-collection-usage-guide": "図書館4館の比較記事（library-branches-guide）へ統合したため",
+  "chokai-directory-guide": "町会・自治会一覧の転載的なページ。確認はダッシュボードと市の案内で足りる",
+  "funassyi-profile-guide": "豆知識型。市民向けサイトの趣旨から外れる",
+  "funabashi-daijingu-lighthouse-guide": "トリビア型。初詣記事で要点は足りる"
 };

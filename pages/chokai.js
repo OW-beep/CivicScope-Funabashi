@@ -248,7 +248,7 @@ export default function Chokai({
         </p>
 
         <div className="mt-10">
-          <DashboardFooterLinks articleHref="/articles/chokai-directory-guide" articleLabel="町会・自治会の加入状況から見る、地域のつながり" />
+          <DashboardFooterLinks articleHref="/articles/chokai-membership-guide" articleLabel="町会・自治会の加入状況から見る、地域のつながり" />
           </div>
 
           <div className="mt-8">

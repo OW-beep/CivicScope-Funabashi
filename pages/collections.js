@@ -2,6 +2,7 @@ import Seo from "../components/Seo";
 import Link from "next/link";
 import { siteConfig } from "../data/siteConfig";
 import { articles as allArticles } from "../data/articles";
+import { noindexArticles } from "../data/noindexArticles";
 import ArticleThumbnail from "../components/ArticleThumbnail";
 import Breadcrumbs, { buildBreadcrumbJsonLd } from "../components/Breadcrumbs";
 
@@ -151,7 +152,7 @@ const COLLECTIONS = [
       "sanbanze-tidal-flat-guide",
       "funabashi-firefly-viewing-guide",
       "funabashi-daijingu-hatsumode-guide",
-      "chokai-directory-guide"
+      "funabashi-andersen-park-guide"
     ]
   }
 ];
@@ -161,19 +162,24 @@ const pickArticle = (a) => ({ slug: a.slug, title: a.title, tag: a.tag, updated:
 export async function getStaticProps() {
   const bySlug = new Map(allArticles.map((a) => [a.slug, a]));
   const today = new Date().toISOString().slice(0, 10);
+  // 検索対象から外した記事（data/noindexArticles.js）は、ガイドの一覧にも出さない。
   const collections = COLLECTIONS.map((c) => ({
     key: c.key,
     title: c.title,
     description: c.description,
-    articles: c.slugs.map((s) => bySlug.get(s)).filter(Boolean).map(pickArticle)
+    articles: c.slugs
+      .filter((s) => !(s in noindexArticles))
+      .map((s) => bySlug.get(s))
+      .filter(Boolean)
+      .map(pickArticle)
   }));
-  const urgent = URGENT_ITEMS.filter((u) => u.deadline >= today && bySlug.has(u.slug)).map((u) => ({
+  const urgent = URGENT_ITEMS.filter((u) => u.deadline >= today && bySlug.has(u.slug) && !(u.slug in noindexArticles)).map((u) => ({
     slug: u.slug,
     label: u.label,
     when: u.when
   }));
-  const contacts = CONTACTS.filter((c) => bySlug.has(c.slug));
-  return { props: { collections, urgent, contacts, total: allArticles.length } };
+  const contacts = CONTACTS.filter((c) => bySlug.has(c.slug) && !(c.slug in noindexArticles));
+  return { props: { collections, urgent, contacts, total: allArticles.filter((a) => !(a.slug in noindexArticles)).length } };
 }
 
 export default function Collections({ collections, urgent, contacts, total }) {

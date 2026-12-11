@@ -123,49 +123,22 @@ const bySlug = {
   "funabashi-firefly-viewing-guide": { heading: "夏の夜のお出かけに", keyword: "虫よけ アウトドア" }
 };
 
-// 「関連グッズ（PR）」を出すのは、記事の話題と商品が自然につながる記事だけ。
-// （防災・防犯・お取り寄せ・引っ越し・子どもの備え・データの学び直し など）
-// 人口・財政・政治・統計の記事のように、商品が自然に結びつかない記事には出さない。
+// 「関連グッズ（PR）」を出すのは、暮らし・お出かけ系で、記事の話題と商品が自然につながる記事だけ。
+// 手続き・福祉・防災・医療系の記事には出さない（2026-12-12 AdSense改善で間引き：公開37本→12本）。
+// 人口・財政・政治・統計の記事のように、商品が自然に結びつかない記事にも出さない。
 // 広告が主役の「薄いページ」に見えないようにするための方針です。
 const ENABLED_SLUGS = new Set([
-  "funabashi-night-holiday-clinic-guide",
-  "funabashi-nursery-application-r9-guide",
-  "funabashi-garbage-rules-guide",
-  "funabashi-wooden-house-earthquake-subsidy-guide",
-  "funabashi-senior-influenza-vaccine-guide",
-  "funabashi-school-entrance-flow-guide",
-  "after-school-room-guide",
-  "funabashi-after-school-short-use-guide",
-  "hazard-map-guide",
-  "evacuation-map-guide",
-  "disaster-info-registration-guide",
-  "funabashi-evacuation-place-by-town-guide",
-  "aed-locations-guide",
-  "fire-statistics-guide",
-  "ambulance-dispatch-guide",
-  "phone-fraud-damage-guide",
-  "traffic-accident-trend-guide",
+  "what-is-open-data-funabashi",
+  "parks-guide",
   "funabashi-nashi-pears-guide",
-  "funabashi-agriculture-output-guide",
-  "funabashi-fishery-guide",
   "sanbanze-tidal-flat-guide",
   "funabashi-firefly-viewing-guide",
-  "funabashi-hot-days-guide",
-  "funabashi-oversized-waste-guide",
-  "waste-recycling-guide",
-  "funabashi-child-medical-subsidy-guide",
-  "funabashi-moving-in-checklist",
-  "funabashi-dog-registration-procedure-guide",
-  "dog-registration-guide",
-  "parks-guide",
+  "funabashi-agriculture-output-guide",
+  "funabashi-fishery-guide",
   "funabashi-daijingu-hatsumode-guide",
-  "funabashi-daijingu-lighthouse-guide",
-  "funassyi-profile-guide",
-  "what-is-open-data-funabashi",
-  "how-to-use-estat-guide",
-  "childcare-guide",
-  "birth-childcare-support-guide",
-  "senior-housing-guide",
+  "funabashi-hot-days-guide",
+  "funabashi-garbage-rules-guide",
+  "waste-recycling-guide",
   "vacant-homes-guide"
 ]);
 

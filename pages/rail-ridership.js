@@ -1,5 +1,4 @@
 import Seo from "../components/Seo";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import SectionLabel from "../components/SectionLabel";
 import StatCard from "../components/StatCard";
@@ -244,11 +243,7 @@ export default function RailRidership({ ranking, combined, growth, totalSeries, 
             </div>
           </div>
           <p className="mt-3 max-w-2xl text-xs text-ink-soft">
-            市内35駅×事業者の全体平均は{teikiRatio.overallRatio.toFixed(1)}%です。詳しくは
-            <Link href="/articles/teiki-commuter-ratio-guide" className="ml-1 underline hover:text-brass-dark">
-              解説記事「通勤・通学利用の濃さがわかる定期券利用率ランキング」
-            </Link>
-            をご覧ください。
+            市内35駅×事業者の全体平均は{teikiRatio.overallRatio.toFixed(1)}%です。
           </p>
         </div>
 

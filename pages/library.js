@@ -136,7 +136,6 @@ export default function Library({ branches, totals }) {
             articleHref="/articles/library-branches-guide"
             articleLabel="船橋市の図書館、蔵書数が一番多いのはどこ？4館を比べてみる"
             relatedLinks={[
-              { href: "/articles/library-collection-usage-guide", label: "図書館の蔵書・利用状況の記事" },
               { href: "/dashboard", label: "人口ダッシュボード" }
             ]}
           />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ShareButtons from "./ShareButtons";
 import draftArticles from "../data/draftArticles.json";
+import { noindexArticles } from "../data/noindexArticles";
 import DashboardExplainer from "./DashboardExplainer";
 
 // ダッシュボードページの末尾に置く、回遊導線用のCTAブロック。
@@ -10,10 +11,15 @@ import DashboardExplainer from "./DashboardExplainer";
 // リンクも並べて表示できる（内部リンクによる回遊性向上のため）。
 // シェアボタンもここにまとめて表示することで、個々のダッシュボードページを
 // 編集しなくても全ページにシェア導線が付く。
-export default function DashboardFooterLinks({ articleHref: rawArticleHref, articleLabel, relatedLinks }) {
-  // 非公開にした記事（data/draftArticles.json）へは、導線を出さない
-  const draftSlug = rawArticleHref ? rawArticleHref.replace(/^\/articles\//, "") : "";
-  const articleHref = draftSlug && draftSlug in draftArticles ? null : rawArticleHref;
+export default function DashboardFooterLinks({ articleHref: rawArticleHref, articleLabel, relatedLinks: rawRelatedLinks }) {
+  // 非公開にした記事（data/draftArticles.json）と、検索対象から外した記事
+  // （data/noindexArticles.js）へは、導線を出さない
+  const isHiddenArticle = (href) => {
+    const slug = href ? href.replace(/^\/articles\//, "") : "";
+    return slug && (slug in draftArticles || slug in noindexArticles);
+  };
+  const articleHref = isHiddenArticle(rawArticleHref) ? null : rawArticleHref;
+  const relatedLinks = (rawRelatedLinks || []).filter((link) => !isHiddenArticle(link.href));
   return (
     <div className="mt-8 space-y-5">
       <DashboardExplainer />
