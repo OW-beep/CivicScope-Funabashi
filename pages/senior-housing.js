@@ -180,10 +180,10 @@ export default function SeniorHousing({
 
   return (
     <>
-      <Seo title={`高齢者向け住宅 ダッシュボード｜${siteConfig.name}`} description="船橋市のサービス付き高齢者向け住宅の入居者数の推移、市全体の高齢化率、60歳以上人口の年齢区分別の内訳を可視化したダッシュボードです。" path="/senior-housing" />
+      <Seo title={`高齢者向け住宅 ダッシュボード｜${siteConfig.name}`} description="船橋市のサービス付き高齢者向け住宅の入居者数の推移、市全体の高齢化率、60歳以上人口の年齢区分別の内訳を可視化したダッシュボードです。" path="/senior-housing" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">高齢者向け住宅 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの「{datasets.seniorHousingStats.label}」と「{datasets.seniorHousingList.label}」をもとに、
@@ -200,7 +200,7 @@ export default function SeniorHousing({
 
         {/* --- 入居者数の推移 --------------------------------------------- */}
         <div className="mt-10">
-          <SectionLabel code="FIG.1">入居者数の推移（毎年10月1日時点）</SectionLabel>
+          <SectionLabel code="図1">入居者数の推移（毎年10月1日時点）</SectionLabel>
           {statsError ? (
             <div className="border border-brass/40 bg-brass/10 p-4 text-sm text-brass-dark">
               <p>{statsError}</p>
@@ -263,7 +263,7 @@ export default function SeniorHousing({
 
         {/* --- 施設の分布 ------------------------------------------------- */}
         <div className="mt-14">
-          <SectionLabel code="FIG.2">サービス付き高齢者向け住宅の分布</SectionLabel>
+          <SectionLabel code="図2">サービス付き高齢者向け住宅の分布</SectionLabel>
           {listError ? (
             <div className="border border-brass/40 bg-brass/10 p-4 text-sm text-brass-dark">
               <p>{listError}</p>
@@ -305,7 +305,7 @@ export default function SeniorHousing({
 
               {facilityMapPoints.length > 0 && (
                 <div className="mt-6 border border-ink/10 bg-white/60 p-5">
-                  <SectionLabel code="MAP">個別施設マップ（実地図）</SectionLabel>
+                  <SectionLabel code="地図">個別施設マップ（実地図）</SectionLabel>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
                     国土地理院の住所検索APIで座標化できた施設を、実際の地図上に表示しています。
                     ※このサイトの地図は簡易的なもので、実際の位置と多少ずれる場合があります。訪問前には施設に直接ご確認ください。
@@ -320,7 +320,7 @@ export default function SeniorHousing({
               )}
 
               <div className="mt-8">
-                <SectionLabel code="TABLE">詳細一覧（補助・全件検索）</SectionLabel>
+                <SectionLabel code="表">詳細一覧（補助・全件検索）</SectionLabel>
                 <SearchableTable fields={fields} records={records} searchPlaceholder="施設名・住所で検索" />
               </div>
             </>
@@ -329,7 +329,7 @@ export default function SeniorHousing({
 
         {/* --- 船橋市全体の高齢化率（65歳以上人口比率） ------------------- */}
         <div className="mt-14 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.AGE">船橋市全体の高齢化率（65歳以上人口比率）</SectionLabel>
+          <SectionLabel code="図AGE">船橋市全体の高齢化率（65歳以上人口比率）</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             上記のサ高住データは特定の住まい形態に限られるため、船橋市全体の高齢化の進み方を
             直接示すものではありません。船橋市オープンデータカタログには、この総人口比率
@@ -387,7 +387,7 @@ export default function SeniorHousing({
 
         {/* --- 60歳以上人口の年齢区分別内訳 -------------------------------- */}
         <div className="mt-14 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.AGE2">60歳以上人口の年齢区分別内訳</SectionLabel>
+          <SectionLabel code="図AGE2">60歳以上人口の年齢区分別内訳</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             高齢化率は「65歳以上が全体の何%か」という一つの数字ですが、実際には60代・70代・80代以上で
             状況は大きく異なります。船橋市オープンデータカタログの「{datasets.seniorPopulationByAge.label}」

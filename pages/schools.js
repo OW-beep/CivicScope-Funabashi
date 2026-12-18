@@ -54,7 +54,7 @@ export default function Schools({ series, insights, peak, trough, error }) {
       <Seo title={`学校（中学校生徒数） ダッシュボード｜${siteConfig.name}`} description="船橋市立中学校の生徒数（市内合計）の年度推移を可視化したダッシュボードです。" path="/schools" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">学校 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの「{datasets.schoolStudents.label}」をもとに、
@@ -112,7 +112,7 @@ export default function Schools({ series, insights, peak, trough, error }) {
             ) : null}
 
             <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-              <SectionLabel code="FIG.1">中学校生徒数（市内合計）の推移</SectionLabel>
+              <SectionLabel code="図1">中学校生徒数（市内合計）の推移</SectionLabel>
               <ChartErrorBoundary>
                 <PopulationChart data={series} seriesLabel="中学校生徒数（市内合計）" periodLabel="年度" />
               </ChartErrorBoundary>

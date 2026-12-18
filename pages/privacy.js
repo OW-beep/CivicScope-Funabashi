@@ -14,7 +14,7 @@ export default function Privacy() {
       />
 
       <section className="mx-auto max-w-2xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Privacy Policy</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">プライバシーポリシー</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">プライバシーポリシー</h1>
         <p className="mt-4 text-sm text-ink-soft">最終更新日：2026年10月24日</p>
 

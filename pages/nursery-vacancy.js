@@ -23,7 +23,7 @@ export default function NurseryVacancy() {
       />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Nursery vacancy</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">保育園の空き状況</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">
           保育園の空き・受入れ予定と昨年ボーダー（園別一覧）
         </h1>
@@ -58,7 +58,7 @@ export default function NurseryVacancy() {
 
         {/* 数字の読み方 */}
         <div className="mt-14">
-          <SectionLabel code="HOW TO READ">数字の読み方 — 3ステップで絞る</SectionLabel>
+          <SectionLabel code="読み方">数字の読み方 — 3ステップで絞る</SectionLabel>
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-ink-soft">
             <p>
               <span className="font-medium text-ink">ステップ1：自分の点数を知る。</span>
@@ -107,7 +107,7 @@ export default function NurseryVacancy() {
 
         {/* 一覧表 */}
         <div className="mt-14">
-          <SectionLabel code="TABLE">園別一覧 — 年齢・エリア・自分の点数で絞り込む</SectionLabel>
+          <SectionLabel code="表">園別一覧 — 年齢・エリア・自分の点数で絞り込む</SectionLabel>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
             2027年4月と2027年1月の受入れ予定、昨年（2026年）4月1次の承諾人数と最低点数を、市の公表データから転記しています。
             園名は市の受入れ可能性一覧の表記そのままです。
@@ -130,7 +130,7 @@ export default function NurseryVacancy() {
 
         {/* 申込締切 */}
         <div className="mt-14">
-          <SectionLabel code="DEADLINE">申込締切と申込方法</SectionLabel>
+          <SectionLabel code="期限">申込締切と申込方法</SectionLabel>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
             令和9年4月入所の申込は2026年11月30日で締切済みです。月次入所は、入所希望月の約1か月前が締切で、
             申込書の受付は約2か月前から始まります。市の日程表（2026年12月1日公表）によると、2027年5月以降の
@@ -191,7 +191,7 @@ export default function NurseryVacancy() {
 
         {/* 公式の確認先 */}
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="CONTACT">公式の確認先</SectionLabel>
+          <SectionLabel code="窓口">公式の確認先</SectionLabel>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             {NURSERY_META.contactName} — 電話 {NURSERY_META.contactPhone}（市役所本庁舎3階）。
             申込書類の提出・相談は保育入園課の窓口のみで、出張所・連絡所では受け付けていません。

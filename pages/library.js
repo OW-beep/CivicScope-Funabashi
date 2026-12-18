@@ -41,10 +41,10 @@ export default function Library({ branches, totals }) {
           sourceUrl: "https://www.lib.city.funabashi.lg.jp/viewer/info.html?id=49&idSubTop=0",
           keywords: ["図書館", "蔵書数", "貸出冊数"]
         })}
-      />
+       noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">
           船橋市 図書館ダッシュボード（西・中央・東・北）
         </h1>
@@ -86,21 +86,21 @@ export default function Library({ branches, totals }) {
         </div>
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">館別 蔵書数ランキング（{totals.latestHoldingsLabel}現在）</SectionLabel>
+          <SectionLabel code="図1">館別 蔵書数ランキング（{totals.latestHoldingsLabel}現在）</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={latestHoldingsData} unit="点" topN={4} />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">館別 貸出冊数（{totals.years[latestYearIdx].label}）</SectionLabel>
+          <SectionLabel code="図2">館別 貸出冊数（{totals.years[latestYearIdx].label}）</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={loansData} unit="冊" topN={4} />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-10">
-          <SectionLabel code="FIG.3">市内4館合計の推移（蔵書数・貸出冊数）</SectionLabel>
+          <SectionLabel code="図3">市内4館合計の推移（蔵書数・貸出冊数）</SectionLabel>
           <div className="overflow-x-auto">
             <table className="mt-3 w-full min-w-[420px] text-left text-sm">
               <thead>

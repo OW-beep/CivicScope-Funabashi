@@ -29,10 +29,10 @@ function fmt(n) {
 export default function BusRidership({ totalSeries, ranking, vehicleRanking, insights }) {
   return (
     <>
-      <Seo title={`市内バス運輸状況 ダッシュボード｜${siteConfig.name}`} description="船橋市内を走るバス事業者別の乗車人員・運行台数の推移を可視化したダッシュボードです（船橋市統計書「I 都市基盤」より）。" path="/bus-ridership" />
+      <Seo title={`市内バス運輸状況 ダッシュボード｜${siteConfig.name}`} description="船橋市内を走るバス事業者別の乗車人員・運行台数の推移を可視化したダッシュボードです（船橋市統計書「I 都市基盤」より）。" path="/bus-ridership" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">市内バス運輸状況 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市統計書「I 都市基盤」（資料：道路計画課）をもとに、市内を走る7つのバス事業者について、
@@ -87,21 +87,21 @@ export default function BusRidership({ totalSeries, ranking, vehicleRanking, ins
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">{"バス乗車人員 合計の推移（公表事業者のみ）"}</SectionLabel>
+          <SectionLabel code="図1">{"バス乗車人員 合計の推移（公表事業者のみ）"}</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={totalSeries} seriesLabel="合計乗車人員" unit="人/日" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">{"事業者別 1日平均乗車人員（令和6年度）"}</SectionLabel>
+          <SectionLabel code="図2">{"事業者別 1日平均乗車人員（令和6年度）"}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={ranking} unit="人/日" topN={5} />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.3">{"事業者別 運行台数（令和6年度）"}</SectionLabel>
+          <SectionLabel code="図3">{"事業者別 運行台数（令和6年度）"}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={vehicleRanking} unit="台" topN={6} />
           </ChartErrorBoundary>

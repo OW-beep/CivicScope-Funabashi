@@ -4,30 +4,16 @@ import { CATEGORY_LIST, CATEGORY_CLASSES } from "../data/categories";
 import OperatorNote from "./OperatorNote";
 
 const SITE_LINKS = [
-  { href: "/dashboard", label: "人口ダッシュボード" },
-  { href: "/children", label: "子ども・子育てダッシュボード" },
-  { href: "/schools", label: "学校ダッシュボード" },
-  { href: "/senior-housing", label: "高齢者向け住宅ダッシュボード" },
-  { href: "/welfare", label: "生活保護ダッシュボード" },
-  { href: "/public-safety", label: "治安・救急ダッシュボード" },
-  { href: "/finance", label: "財政ダッシュボード" },
-  { href: "/gender-participation", label: "女性参画ダッシュボード" },
-  { href: "/employment", label: "雇用・求人ダッシュボード" },
-  { href: "/citizen-consultation", label: "市民相談ダッシュボード" },
-  { href: "/parks", label: "公園・広場ダッシュボード" },
-  { href: "/area-map", label: "エリアマップ" },
-  { href: "/district-explorer", label: "地区マップ" },
-  { href: "/rail-ridership", label: "鉄道駅別乗車人員ダッシュボード" },
-  { href: "/bus-ridership", label: "市内バス運輸状況ダッシュボード" },
+  { href: "/articles", label: "解説記事" },
+  { href: "/collections", label: "暮らしの手続き（期限順）" },
+  { href: "/nursery-vacancy", label: "保育園 空き・ボーダー一覧" },
   { href: "/childcare", label: "保育園ダッシュボード" },
   { href: "/chokai", label: "町会・自治会ダッシュボード" },
-  { href: "/food-businesses", label: "食品営業施設ダッシュボード" },
-  { href: "/life-sanitation", label: "生活衛生施設ダッシュボード" },
   { href: "/disaster-prevention", label: "防災ダッシュボード" },
-  { href: "/dog-registration", label: "犬の登録ダッシュボード" },
-  { href: "/articles", label: "解説記事" },
-  { href: "/about", label: "About / データについて" },
-  { href: "/advertise", label: "広告掲載・スポンサーのご案内" },
+  { href: "/dashboard", label: "人口ダッシュボード" },
+  { href: "/guide", label: "数字ダッシュボード案内" },
+  { href: "/about", label: "About / 運営者について" },
+  { href: "/contact", label: "お問い合わせ" },
   { href: "/feed.xml", label: "新着記事RSS" }
 ];
 
@@ -44,7 +30,7 @@ export default function Footer() {
           return (
             <Link
               key={cat.key}
-              href={`/#cat-${cat.key}`}
+              href={`/articles/tag/${encodeURIComponent(cat.articleTag)}`}
               className={`inline-flex items-center gap-1.5 rounded-full ${cls.bgSoft} px-3 py-1 text-xs font-bold ${cls.text}`}
             >
               <span aria-hidden="true">{cat.emoji}</span>
@@ -92,8 +78,7 @@ export default function Footer() {
           <div>
             <p className="mb-3 text-xs uppercase tracking-widest text-paper/50">運営情報</p>
             <ul className="space-y-2 text-sm text-paper/80">
-              <li><Link href="/guide" className="hover:text-brass-light">ダッシュボードの使い方</Link></li>
-              <li><Link href="/recommended-disaster-goods" className="hover:text-brass-light">防災グッズの選び方</Link></li>
+              <li><Link href="/guide" className="hover:text-brass-light">数字ダッシュボード案内</Link></li>
               <li><Link href="/data-methodology" className="hover:text-brass-light">データの取得・加工方法について</Link></li>
               <li><Link href="/editorial-policy" className="hover:text-brass-light">編集方針</Link></li>
               <li><Link href="/sitemap" className="hover:text-brass-light">サイトマップ</Link></li>

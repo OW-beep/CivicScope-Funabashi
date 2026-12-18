@@ -208,12 +208,15 @@ export default function Collections({ collections, urgent, contacts, total }) {
 
       <section className="mx-auto max-w-5xl px-5 py-14">
         <Breadcrumbs items={crumbs} />
-        <p className="mt-6 font-mono text-xs uppercase tracking-widest text-brass-dark">Guide</p>
+        <p className="mt-6 font-mono text-xs uppercase tracking-widest text-brass-dark">解説</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">船橋市の暮らしの手続きガイド</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           引っ越し、子育て、教育、健康、防災。船橋市での暮らしで、困ったときに探せるように、{total}本の記事を、目的別にまとめました。
           手続きの記事は、市の公式ページを確認してから書いています（<Link href="/editorial-policy" className="underline hover:text-brass-dark">編集方針</Link>）。
           タグ別の一覧は<Link href="/articles" className="underline hover:text-brass-dark">解説記事一覧</Link>からもご覧いただけます。
+          人口・保育・財政などの数字そのものを確かめたいときは、
+          <Link href="/guide" className="underline hover:text-brass-dark">数字ダッシュボード案内</Link>
+          から、各ダッシュボードで何が分かるかを確認できます。
         </p>
 
         {urgent.length > 0 ? (

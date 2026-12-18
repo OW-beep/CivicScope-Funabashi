@@ -64,7 +64,7 @@ function hashSlug(slug) {
   return h;
 }
 
-export default function ArticleThumbnail({ tag, slug, title, className = "" }) {
+export default function ArticleThumbnail({ tag, slug, title, className = "", showTitle = true }) {
   const categoryKey = TAG_TO_CATEGORY[tag] || "meta";
   const [bgLight, bgDark] = CATEGORY_BG[categoryKey] || CATEGORY_BG.meta;
 
@@ -85,7 +85,7 @@ export default function ArticleThumbnail({ tag, slug, title, className = "" }) {
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-contain object-bottom p-1"
       />
-      {title ? (
+      {title && showTitle ? (
         <div className="absolute inset-x-0 bottom-0 truncate bg-black/55 px-2.5 py-1.5 text-xs font-bold text-white">
           {title}
         </div>

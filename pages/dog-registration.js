@@ -38,10 +38,10 @@ export async function getStaticProps() {
 export default function DogRegistration({ series, insights, error }) {
   return (
     <>
-      <Seo title={`犬の登録・予防注射 ダッシュボード｜${siteConfig.name}`} description="船橋市の犬の登録頭数と狂犬病予防注射実施頭数の推移、および接種率を可視化したダッシュボードです。" path="/dog-registration" />
+      <Seo title={`犬の登録・予防注射 ダッシュボード｜${siteConfig.name}`} description="船橋市の犬の登録頭数と狂犬病予防注射実施頭数の推移、および接種率を可視化したダッシュボードです。" path="/dog-registration" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">犬の登録・予防注射 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの「{datasets.dogRegistration.label}」をもとに、登録頭数と予防注射実施頭数の推移、
@@ -86,7 +86,7 @@ export default function DogRegistration({ series, insights, error }) {
             ) : null}
 
             <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-              <SectionLabel code="FIG.1">登録頭数と予防注射実施頭数の推移</SectionLabel>
+              <SectionLabel code="図1">登録頭数と予防注射実施頭数の推移</SectionLabel>
               <ChartErrorBoundary>
                 <DualBarChart data={series} />
               </ChartErrorBoundary>

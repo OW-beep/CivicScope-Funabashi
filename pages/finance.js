@@ -70,6 +70,7 @@ export default function Finance({
         title={`船橋市の財政ダッシュボード｜歳入・歳出・市債残高｜${siteConfig.name}`}
         description="船橋市の財政（歳入・歳出・市債残高）の推移を可視化し、月30万円の家計に例えて解説するダッシュボードです（船橋市統計書「R 財政」より）。"
         path="/finance"
+        noindex
         jsonLd={buildDatasetJsonLd({
           name: "船橋市 一般会計 歳入・歳出・市債残高",
           description: "船橋市統計書「R 財政」に掲載の、一般会計の歳入・歳出（目的別内訳）・市債残高の推移データ。",
@@ -80,7 +81,7 @@ export default function Finance({
       />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">船橋市 財政ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市統計書「R 財政」（資料：財政課）をもとに、一般会計の歳入・歳出・市債残高の推移を可視化しています。
@@ -138,21 +139,21 @@ export default function Finance({
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">歳出総額の推移（一般会計）</SectionLabel>
+          <SectionLabel code="図1">歳出総額の推移（一般会計）</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={expenditureSeries} seriesLabel="歳出総額" unit="千円" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">{`歳出内訳（目的別、${expenditureComposition.period}決算）`}</SectionLabel>
+          <SectionLabel code="図2">{`歳出内訳（目的別、${expenditureComposition.period}決算）`}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={expenditureComposition.data} unit="千円" topN={13} />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.3">市債残高の推移（一般会計、年度末時点）</SectionLabel>
+          <SectionLabel code="図3">市債残高の推移（一般会計、年度末時点）</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={debtSeries} seriesLabel="市債残高" unit="千円" periodLabel="年度" />
           </ChartErrorBoundary>
@@ -160,7 +161,7 @@ export default function Finance({
 
         {/* --- 家計への換算 --------------------------------------------- */}
         <div className="mt-12 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.4">{`もし「月30万円の家計」だったら？（${householdExpenditure.period}決算ベース）`}</SectionLabel>
+          <SectionLabel code="図4">{`もし「月30万円の家計」だったら？（${householdExpenditure.period}決算ベース）`}</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             歳出総額に占める割合をそのままに、仮に「手取り月30万円の家庭」の支出に例えて計算し直したものです。
             実際の1人あたり負担額ではなく、あくまで内訳の"比率"を体感しやすくするための換算です。
@@ -223,7 +224,7 @@ export default function Finance({
 
         {/* --- 類似団体（全国の同規模自治体）との比較 ------------------------ */}
         <div className="mt-12 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.5">全国の同規模自治体（類似団体）と比べると</SectionLabel>
+          <SectionLabel code="図5">全国の同規模自治体（類似団体）と比べると</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             総務省「財政状況資料集」（令和6年度）では、人口・産業構造等が近い全国62の自治体を
             「類似団体」として比較する仕組みがあります。近隣市に限らず全国が対象ですが、
@@ -279,7 +280,7 @@ export default function Finance({
 
         {/* --- ふるさと納税による影響 ------------------------------------ */}
         <div className="mt-12 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.6">ふるさと納税による影響（令和6年度）</SectionLabel>
+          <SectionLabel code="図6">ふるさと納税による影響（令和6年度）</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             船橋市公式サイトによると、令和6年度に船橋市が受け取ったふるさと納税の寄附額と、
             船橋市民が他の自治体に寄附したことによる市民税控除額（減収額）は、次のようになっています。

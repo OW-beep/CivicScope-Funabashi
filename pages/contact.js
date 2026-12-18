@@ -11,7 +11,7 @@ export default function Contact() {
       <Seo title={`お問い合わせ｜${siteConfig.name}`} description="CivicScope船橋へのお問い合わせ方法。データの誤りのご指摘、掲載してほしいデータのご要望など。" path="/contact" />
 
       <section className="mx-auto max-w-2xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Contact</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">お問い合わせ</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">お問い合わせ</h1>
 
         <p className="mt-6 text-[15px] leading-[1.9] text-ink-soft">
@@ -43,7 +43,7 @@ export default function Contact() {
         )}
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-6">
-          <p className="text-xs uppercase tracking-widest text-ink-soft">Email</p>
+          <p className="text-xs uppercase tracking-widest text-ink-soft">メール</p>
           <a href={mailto} className="mt-2 block font-mono text-lg text-brass-dark hover:underline">
             {siteConfig.contactEmail}
           </a>

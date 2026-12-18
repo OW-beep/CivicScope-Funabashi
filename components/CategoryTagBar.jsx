@@ -28,7 +28,7 @@ export default function CategoryTagBar() {
           return (
             <Link
               key={cat.key}
-              href={`/#cat-${cat.key}`}
+              href={`/articles/tag/${encodeURIComponent(cat.articleTag)}`}
               className="group flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 bg-white py-1.5 pl-1.5 pr-3 text-xs font-bold text-ink-soft shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-pop sm:text-sm"
             >
               <span className={`flex h-6 w-6 items-center justify-center rounded-full ${cls.dot} text-sm`}>

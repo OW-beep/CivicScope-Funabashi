@@ -68,7 +68,7 @@ export default function Dashboard({ series, insights, rebasedFrom, error, future
       />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">
           船橋市 人口ダッシュボード{latestYear ? `（${latestYear}年最新データ）` : ""}
         </h1>
@@ -129,7 +129,7 @@ export default function Dashboard({ series, insights, rebasedFrom, error, future
             ) : null}
 
             <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-              <SectionLabel code="FIG.1">常住人口の推移</SectionLabel>
+              <SectionLabel code="図1">常住人口の推移</SectionLabel>
               <ChartErrorBoundary>
                 <PopulationChart data={series} />
               </ChartErrorBoundary>
@@ -173,7 +173,7 @@ export default function Dashboard({ series, insights, rebasedFrom, error, future
 
         {/* --- 近隣市との比較（千葉県・国勢調査） -------------------------- */}
         <div className="mt-14 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.C">人口増加数は、近隣市と比べてどうか</SectionLabel>
+          <SectionLabel code="図C">人口増加数は、近隣市と比べてどうか</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             千葉県「令和2年国勢調査－人口等基本集計結果の概要（千葉県版）」をもとに、
             国勢調査（5年に1度）ごとの人口増加数（実数）で、船橋市が県内何位だったかをたどりました。
@@ -197,7 +197,7 @@ export default function Dashboard({ series, insights, rebasedFrom, error, future
           </p>
 
           <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-            <SectionLabel code="FIG.D">{"人口密度の比較（令和2年、上位5市）"}</SectionLabel>
+            <SectionLabel code="図D">{"人口密度の比較（令和2年、上位5市）"}</SectionLabel>
             <ChartErrorBoundary>
               <CategoryBarChart
                 data={populationDensityComparison2020.map((r) => ({ label: r.label, count: Math.round(r.value) }))}
@@ -215,7 +215,7 @@ export default function Dashboard({ series, insights, rebasedFrom, error, future
         {/* --- 将来人口推計 ------------------------------------------------ */}
         {futureInsights ? (
           <div className="mt-12 border-t border-ink/10 pt-10">
-            <SectionLabel code="FIG.E">船橋市の人口はいつピークを迎えるのか</SectionLabel>
+            <SectionLabel code="図E">船橋市の人口はいつピークを迎えるのか</SectionLabel>
             <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
               船橋市オープンデータカタログ「将来人口推計（市全体）」（第3次総合計画策定時、
               平成30年4月時点の住民基本台帳を基準に作成）をもとにした、2008年から2063年まで
@@ -255,7 +255,7 @@ export default function Dashboard({ series, insights, rebasedFrom, error, future
             </div>
 
             <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-              <SectionLabel code="FIG.F">年齢3区分別人口の推移（推計）</SectionLabel>
+              <SectionLabel code="図F">年齢3区分別人口の推移（推計）</SectionLabel>
               <ChartErrorBoundary>
                 <CategoryBarChart
                   data={futurePopulationByAgeGroup

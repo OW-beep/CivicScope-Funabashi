@@ -13,10 +13,11 @@ export default function Advertise() {
         title={`広告掲載・スポンサーのご案内｜${siteConfig.name}`}
         description="CivicScope船橋への広告掲載・スポンサー枠のご案内。船橋市の暮らし・行政データに関心のある読者に、地域の店舗・事業者様の情報をお届けします。"
         path="/advertise"
+        noindex
       />
 
       <section className="mx-auto max-w-2xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Advertise</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">広告掲載</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">広告掲載・スポンサーのご案内</h1>
 
         <p className="mt-6 text-[15px] leading-[1.9] text-ink-soft">

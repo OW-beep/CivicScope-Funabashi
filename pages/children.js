@@ -97,10 +97,10 @@ export default function Children({
 
   return (
     <>
-      <Seo title={`子ども・子育て ダッシュボード｜${siteConfig.name}`} description="船橋市の乳児数の年度別推移と、児童の年齢別人口・ライフステージ別の内訳を可視化したダッシュボードです。" path="/children" />
+      <Seo title={`子ども・子育て ダッシュボード｜${siteConfig.name}`} description="船橋市の乳児数の年度別推移と、児童の年齢別人口・ライフステージ別の内訳を可視化したダッシュボードです。" path="/children" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">子ども・子育て ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの「{datasets.infantCount.label}」と「{datasets.childrenByAge.label}」をもとに、
@@ -116,7 +116,7 @@ export default function Children({
 
         {/* --- 年度別乳児数 --------------------------------------------- */}
         <div className="mt-10">
-          <SectionLabel code="FIG.1">年度別乳児数の推移</SectionLabel>
+          <SectionLabel code="図1">年度別乳児数の推移</SectionLabel>
           {infantError ? (
             <div className="border border-brass/40 bg-brass/10 p-4 text-sm text-brass-dark">
               <p>{infantError}</p>
@@ -178,7 +178,7 @@ export default function Children({
 
         {/* --- 児童の年齢別人口 ------------------------------------------ */}
         <div className="mt-14">
-          <SectionLabel code="FIG.2">児童の年齢別人口</SectionLabel>
+          <SectionLabel code="図2">児童の年齢別人口</SectionLabel>
           {ageError ? (
             <div className="border border-brass/40 bg-brass/10 p-4 text-sm text-brass-dark">
               <p>{ageError}</p>
@@ -219,7 +219,7 @@ export default function Children({
 
               {lifeStageBreakdown.length ? (
                 <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                  <SectionLabel code="FIG.3">ライフステージ別の内訳</SectionLabel>
+                  <SectionLabel code="図3">ライフステージ別の内訳</SectionLabel>
                   <p className="mb-3 text-xs text-ink-soft">
                     未就学児・小学生・中学生といった生活・就学段階でまとめ直した内訳です（{ageLatestPeriod || "最新年度"}）。
                   </p>
@@ -231,7 +231,7 @@ export default function Children({
 
               {yearlyTotalsChartData.length > 1 ? (
                 <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                  <SectionLabel code="FIG.4">児童人口（合計）の年度推移</SectionLabel>
+                  <SectionLabel code="図4">児童人口（合計）の年度推移</SectionLabel>
                   <ChartErrorBoundary>
                     <PopulationChart data={yearlyTotalsChartData} seriesLabel="児童人口" unit="人" periodLabel="年度" />
                   </ChartErrorBoundary>
@@ -258,7 +258,7 @@ export default function Children({
         {/* --- 合計特殊出生率（船橋市・千葉県・全国の比較） ------------------ */}
         {fertilityInsights ? (
           <div className="mt-14 border-t border-ink/10 pt-10">
-            <SectionLabel code="FIG.TFR">合計特殊出生率（船橋市・千葉県・全国）</SectionLabel>
+            <SectionLabel code="図TFR">合計特殊出生率（船橋市・千葉県・全国）</SectionLabel>
             <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
               厚生労働省人口動態調査の調査票情報をもとにした、船橋市の合計特殊出生率（1人の女性が
               生涯に産む子どもの数の推計値）の推移です。千葉県・全国の値と比較できます。
@@ -315,7 +315,7 @@ export default function Children({
 
         {/* --- 子どもの医療的支援に関する実績 ------------------------------- */}
         <div className="mt-14 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.5">子どもの医療的支援に関する実績</SectionLabel>
+          <SectionLabel code="図5">子どもの医療的支援に関する実績</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             {supportiveMedicalCareSource.description}です。このデータセットは検索可能な形式
             （DataStore）に対応しておらず件数もごく少ないため、原典CSVを直接確認したうえで

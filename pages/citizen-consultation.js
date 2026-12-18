@@ -28,10 +28,10 @@ function fmt(n) {
 export default function CitizenConsultation({ totalSeries, composition, insights }) {
   return (
     <>
-      <Seo title={`市民相談 ダッシュボード｜${siteConfig.name}`} description="船橋市に寄せられる市民相談（法律・生活）と市民の要望等の件数の推移を可視化したダッシュボードです（船橋市統計書「O 市民生活」より）。" path="/citizen-consultation" />
+      <Seo title={`市民相談 ダッシュボード｜${siteConfig.name}`} description="船橋市に寄せられる市民相談（法律・生活）と市民の要望等の件数の推移を可視化したダッシュボードです（船橋市統計書「O 市民生活」より）。" path="/citizen-consultation" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">市民相談 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市統計書「O 市民生活」（資料：市民の声を聞く課）をもとに、市民相談（法律・生活）と
@@ -85,14 +85,14 @@ export default function CitizenConsultation({ totalSeries, composition, insights
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">市民相談・要望 総数の推移</SectionLabel>
+          <SectionLabel code="図1">市民相談・要望 総数の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={totalSeries} seriesLabel="総数" unit="件" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">{`内訳（${composition.period}）`}</SectionLabel>
+          <SectionLabel code="図2">{`内訳（${composition.period}）`}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={composition.data} unit="件" topN={5} />
           </ChartErrorBoundary>

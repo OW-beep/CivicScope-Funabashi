@@ -48,10 +48,10 @@ export default function GenderParticipation({
 }) {
   return (
     <>
-      <Seo title={`女性参画 ダッシュボード｜${siteConfig.name}`} description="船橋市議会・審議会等における女性の参画比率と、男女共同参画センターの利用状況の推移を可視化したダッシュボードです（船橋市統計書「O 市民生活」より）。" path="/gender-participation" />
+      <Seo title={`女性参画 ダッシュボード｜${siteConfig.name}`} description="船橋市議会・審議会等における女性の参画比率と、男女共同参画センターの利用状況の推移を可視化したダッシュボードです（船橋市統計書「O 市民生活」より）。" path="/gender-participation" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">女性参画 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市統計書「O 市民生活」（資料：市民協働課）をもとに、市議会・審議会等における
@@ -105,28 +105,28 @@ export default function GenderParticipation({
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">市議会 女性議員比率の推移</SectionLabel>
+          <SectionLabel code="図1">市議会 女性議員比率の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={councilSeries} seriesLabel="女性議員比率" unit="%" periodLabel="年" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">審議会等委員 女性比率の推移</SectionLabel>
+          <SectionLabel code="図2">審議会等委員 女性比率の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={committeeSeries} seriesLabel="女性委員比率" unit="%" periodLabel="年" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.3">男女共同参画センター利用者数の推移</SectionLabel>
+          <SectionLabel code="図3">男女共同参画センター利用者数の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={centerUserSeries} seriesLabel="利用者数" unit="人" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.4">{`相談業務の内訳（${centerComposition.period}）`}</SectionLabel>
+          <SectionLabel code="図4">{`相談業務の内訳（${centerComposition.period}）`}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={centerComposition.data} unit="件" topN={5} />
           </ChartErrorBoundary>

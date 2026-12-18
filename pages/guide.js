@@ -2,61 +2,42 @@ import Seo from "../components/Seo";
 import Link from "next/link";
 import { siteConfig } from "../data/siteConfig";
 
+// 数字ダッシュボード案内（/guide）の役割：
+//   ・/collections … 手続き・困りごとから記事を探す「暮らしの手続きガイド」（主入口）
+//   ・/guide       … 人口・保育・財政などの「数字ダッシュボード」で何が分かり、
+//                    市民の判断にどう使えるかの一覧（補助資料の案内）
+// 両ページの役割を取り違えないよう、冒頭で相互に案内する。
+
 const DASHBOARD_GUIDE = [
   {
     title: "人口ダッシュボード",
     href: "/dashboard",
-    body: "船橋市の「毎月常住人口情報」をもとに、人口の月次推移と、前月比・前年同月比を自動計算しています。まちの人口が増えているのか、落ち着いてきているのかを大づかみに把握したいときに。"
-  },
-  {
-    title: "子ども・子育てダッシュボード",
-    href: "/children",
-    body: "年度別の乳児数の推移と、児童の年齢別人口を可視化しています。未就学児・小学生・中学生といったライフステージ別の内訳も見られるので、保育・教育のニーズを考える手がかりになります。"
+    featured: true,
+    body: "毎月常住人口の推移と前月比・前年同月比、近隣市との増加数・人口密度の比較、将来人口推計。まちが伸びている局面か落ち着いた局面か、住まい選びや行政需要の先行きを読む材料に。"
   },
   {
     title: "保育園ダッシュボード",
     href: "/childcare",
-    body: "保育施設の定員数・入所児童数・待機数の推移に加えて、公立保育所の地図と、各保育所から徒歩10分圏内にある公園・図書館・避難所の件数も確認できます。"
+    featured: true,
+    body: "保育施設の定員数・入所児童数・待機数の推移、一時預かり・病児保育の利用実績、公立保育所の地図と周辺環境。定員と入所の差がそのまま「空き」ではない点も解説しています。"
   },
   {
-    title: "学校ダッシュボード",
-    href: "/schools",
-    body: "市立中学校の生徒数（市内合計）の年度推移を可視化しています。長期的な増減の波から、まちの人口動態を読み解く材料としてご活用ください。"
+    title: "保育園 空き・受入れ予定・昨年ボーダー 園別一覧",
+    href: "/nursery-vacancy",
+    featured: true,
+    body: "市公表の受入れ予定と昨年4月1次の最低点数（ボーダー）を園別・年齢別に掲載し、自分の点数で絞り込めます。評判や口コミではなく、市の公表データのみです。"
   },
   {
-    title: "公園・広場ダッシュボード",
-    href: "/parks",
-    body: "市内の広場・特色のある公園を検索でき、実際の地図上でも確認できます。"
-  },
-  {
-    title: "地区マップ",
-    href: "/district-explorer",
-    body: "町丁目ごとの施設分布（広場・公園・保育所・生活衛生施設・食品営業施設）と、e-Stat経由の人口・世帯数を確認できます。本サイト独自の「人口1,000人あたり施設数」ランキングもここにあります。"
-  },
-  {
-    title: "町会・自治会ダッシュボード",
+    title: "町会・自治会一覧・マップ",
     href: "/chokai",
-    body: "町会・自治会の分布を、町丁目別の地図とランキングで確認できます。引っ越し先の地域とのつながりを知る入り口に。"
-  },
-  {
-    title: "食品営業施設ダッシュボード／生活衛生施設ダッシュボード",
-    href: "/food-businesses",
-    body: "飲食店などの食品営業施設、美容室・クリーニング店・銭湯などの生活衛生関係施設を、それぞれ町丁目別の分布と業種別ランキングで可視化しています。"
-  },
-  {
-    title: "高齢者向け住宅ダッシュボード",
-    href: "/senior-housing",
-    body: "サービス付き高齢者向け住宅の分布・件数と、市全体の高齢化率の推移を確認できます。"
+    featured: true,
+    body: "町会・自治会を町会名・地区名で検索できる一覧と、加入世帯数の推移。自分の町会の探し方と、加入を判断するときに聞いておきたいこともまとめています。"
   },
   {
     title: "防災ダッシュボード",
     href: "/disaster-prevention",
-    body: "避難場所・避難所・帰宅困難者支援施設・AED設置施設・公衆無線LANを、ひとつの地図にレイヤーとして重ねて表示しています。災害種別ごとに、対応している施設だけを絞り込んで表示することもできます。"
-  },
-  {
-    title: "犬の登録・予防注射ダッシュボード",
-    href: "/dog-registration",
-    body: "犬の登録頭数と狂犬病予防注射の実施頭数の推移、その比率を可視化しています。"
+    featured: true,
+    body: "避難場所・避難所・帰宅困難者支援施設・AED設置施設・公衆無線LANを1つの地図に重ねて表示。避難場所と避難所の役割の違い、災害種別ごとの対応確認に。"
   }
 ];
 
@@ -64,29 +45,45 @@ export default function Guide() {
   return (
     <>
       <Seo
-        title={`ダッシュボードの使い方｜${siteConfig.name}`}
-        description="CivicScope船橋にあるダッシュボードの一覧と、それぞれで何が確認できるかをまとめた使い方ガイドです。"
+        title={`数字ダッシュボード案内｜船橋市の人口・保育・財政などの数字で何が分かるか｜${siteConfig.name}`}
+        description="CivicScope船橋の数字ダッシュボード（人口・保育・財政・鉄道・町会・防災など）の一覧と、それぞれで何が分かり、市民の判断にどう使えるかをまとめた案内です。手続きの記事は暮らしの手続きガイドから探せます。"
         path="/guide"
       />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Guide</p>
-        <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">ダッシュボードの使い方</h1>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">数字で確かめる（補助資料）</p>
+        <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">数字ダッシュボード案内</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          CivicScope船橋では、船橋市が公開するオープンデータをもとに、少しずつダッシュボードを増やしてきました。
-          数が増えてきたので、それぞれ何を確認できるのか、ここに一覧としてまとめておきます。
+          このページは、船橋市の公式データをもとにした「数字ダッシュボード」で何が分かり、
+          住まい選び・保育園申込・加入の判断などにどう使えるかを一覧にした案内です。
+          転入届・マイナンバー・ごみ・保育園の申込といった手続きそのものは、
+          <Link href="/collections" className="underline hover:text-brass-dark">暮らしの手続きガイド</Link>
+          から、期限と窓口つきで探せます。
         </p>
 
-        <div className="mt-10 divide-y divide-ink/10 border-t border-ink/10">
+        {/* 用事に直結する代表5本だけ説明つきで大きく見せ、その他は補助資料として
+            一覧のみに留める（統計の可視化がサイトの主役に見えないようにするため）。 */}
+        <h2 className="mt-10 font-display text-xl font-bold text-ink">まず見る5本（用事に直結する数字）</h2>
+        <div className="mt-4 divide-y divide-ink/10 border-t border-ink/10">
           {DASHBOARD_GUIDE.map((d) => (
             <Link key={d.href} href={d.href} className="group flex flex-col gap-1 py-5 hover:bg-ink/[0.02]">
-              <h2 className="font-display text-lg text-ink group-hover:text-brass-dark">{d.title}</h2>
+              <h3 className="font-display text-lg text-ink group-hover:text-brass-dark">{d.title}</h3>
               <p className="text-sm text-ink-soft">{d.body}</p>
             </Link>
           ))}
         </div>
 
+        <h2 className="mt-12 font-display text-xl font-bold text-ink">その他の数字について</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          上の5本以外の数字は、記事の根拠データとして各記事の中から案内しています。
+          一覧から探すより、知りたい用事の記事を開いて、そこから数字を確認するほうが、
+          期限や窓口とあわせて判断できます。手続きそのものは
+          <Link href="/collections" className="underline hover:text-brass-dark">暮らしの手続きガイド</Link>
+          からどうぞ。
+        </p>
+
         <p className="mt-10 text-sm text-ink-soft">
+          数字の取得・加工方法は<Link href="/data-methodology" className="underline hover:text-brass-dark">データの扱い方</Link>にまとめています。
           「このデータも見てみたい」というご要望があれば、<Link href="/contact" className="underline hover:text-brass-dark">お問い合わせページ</Link>からぜひお寄せください。
         </p>
       </section>

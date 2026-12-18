@@ -36,7 +36,7 @@ const ABOUT = [
   { href: "/about", label: "運営者について" },
   { href: "/editorial-policy", label: "編集方針" },
   { href: "/data-methodology", label: "データの扱い方" },
-  { href: "/guide", label: "ダッシュボードの使い方" },
+  { href: "/guide", label: "数字ダッシュボード案内" },
   { href: "/contact", label: "お問い合わせ" },
   { href: "/privacy", label: "プライバシーポリシー" },
   { href: "/terms", label: "利用規約" }

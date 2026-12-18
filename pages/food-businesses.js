@@ -107,11 +107,10 @@ export default function FoodBusinesses({
       <Seo
         title={`船橋市 食品営業施設ダッシュボード${recordsTotal ? `｜登録${recordsTotal.toLocaleString("ja-JP")}件` : ""}の分布マップ｜${siteConfig.name}`}
         description={`船橋市内の食品営業施設${recordsTotal ? `${recordsTotal.toLocaleString("ja-JP")}件` : ""}の許可件数を、町丁目別の分布マップ${insights ? `（最多は「${insights.top.label}」）` : ""}と業種別ランキングで可視化したダッシュボードです。`}
-        path="/food-businesses"
-      />
+        path="/food-businesses" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">食品営業施設 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの「{datasets.foodBusiness.label}」をもとに、町丁目別の分布と業種別の内訳を可視化しています。
@@ -160,14 +159,14 @@ export default function FoodBusinesses({
             {mapAvailable ? (
               <>
                 <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-                  <SectionLabel code="FIG.1">町丁目別分布マップ</SectionLabel>
+                  <SectionLabel code="図1">町丁目別分布マップ</SectionLabel>
                   <ChartErrorBoundary>
                     <TownBubbleMap points={points} boundary={boundary} unit="件" />
                   </ChartErrorBoundary>
                 </div>
 
                 <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                  <SectionLabel code="FIG.2">町丁目別 件数ランキング</SectionLabel>
+                  <SectionLabel code="図2">町丁目別 件数ランキング</SectionLabel>
                   <ChartErrorBoundary>
                     <CategoryBarChart data={points} unit="件" />
                   </ChartErrorBoundary>
@@ -181,7 +180,7 @@ export default function FoodBusinesses({
 
             {categoryData.length ? (
               <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.3">{`業種別 件数ランキング（${categoryFieldLabel}）`}</SectionLabel>
+                <SectionLabel code="図3">{`業種別 件数ランキング（${categoryFieldLabel}）`}</SectionLabel>
                 <ChartErrorBoundary>
                   <CategoryBarChart data={categoryData} unit="件" />
                 </ChartErrorBoundary>
@@ -201,7 +200,7 @@ export default function FoodBusinesses({
             ) : null}
 
             <div className="mt-10">
-              <SectionLabel code="TABLE">詳細一覧（補助・全件検索）</SectionLabel>
+              <SectionLabel code="表">詳細一覧（補助・全件検索）</SectionLabel>
               <SearchableTable
                 fields={fields}
                 records={records}

@@ -103,7 +103,7 @@ export default function SearchableTable({
                     onClick={() => toggleSort(f)}
                     className="flex items-center gap-1 hover:text-brass-light"
                   >
-                    {f}
+                    {f && String(f).trim() ? f : "項目"}
                     {sortField === f ? <span className="font-mono text-xs">{sortDir === 1 ? "▲" : "▼"}</span> : null}
                   </button>
                 </th>

@@ -13,7 +13,7 @@ export default function DashboardExplainer() {
 
   return (
     <section className="mt-10 border-t border-ink/10 pt-8" aria-label="このデータの読み方">
-      <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Guide</p>
+      <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">解説</p>
       <h2 className="mt-1 font-display text-xl text-ink">このデータの読み方・解説</h2>
       <div className="mt-6 space-y-10">
         {items.map((item) => (

@@ -90,10 +90,10 @@ export default function LifeSanitation({
 }) {
   return (
     <>
-      <Seo title={`生活衛生施設 ダッシュボード｜${siteConfig.name}`} description="船橋市内の美容所・理容所・クリーニング所・旅館・ホテル・公衆浴場などの分布を地図と業種別ランキングで可視化したダッシュボードです。" path="/life-sanitation" />
+      <Seo title={`生活衛生施設 ダッシュボード｜${siteConfig.name}`} description="船橋市内の美容所・理容所・クリーニング所・旅館・ホテル・公衆浴場などの分布を地図と業種別ランキングで可視化したダッシュボードです。" path="/life-sanitation" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">生活衛生施設 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの「{datasets.lifeSanitationFacilities.label}」をもとに、
@@ -129,7 +129,7 @@ export default function LifeSanitation({
 
             {mapAvailable ? (
               <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.1">町丁目別分布マップ</SectionLabel>
+                <SectionLabel code="図1">町丁目別分布マップ</SectionLabel>
                 <ChartErrorBoundary>
                   <TownBubbleMap points={points} boundary={boundary} unit="件" />
                 </ChartErrorBoundary>
@@ -142,7 +142,7 @@ export default function LifeSanitation({
 
             {categoryData.length ? (
               <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.2">{`業種別 件数ランキング（${categoryFieldLabel}）`}</SectionLabel>
+                <SectionLabel code="図2">{`業種別 件数ランキング（${categoryFieldLabel}）`}</SectionLabel>
                 <ChartErrorBoundary>
                   <CategoryBarChart data={categoryData} unit="件" />
                 </ChartErrorBoundary>
@@ -170,7 +170,7 @@ export default function LifeSanitation({
             </div>
 
             <div className="mt-10">
-              <SectionLabel code="TABLE">詳細一覧（補助・全件検索）</SectionLabel>
+              <SectionLabel code="表">詳細一覧（補助・全件検索）</SectionLabel>
               <SearchableTable fields={fields} records={records} searchPlaceholder="施設名・住所・業種で検索" />
             </div>
           </>

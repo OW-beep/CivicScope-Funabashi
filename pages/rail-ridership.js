@@ -48,6 +48,7 @@ export default function RailRidership({ ranking, combined, growth, totalSeries, 
         title={`船橋市 鉄道駅別 乗車人員（利用者数）ランキング｜船橋駅・西船橋駅ほか｜${siteConfig.name}`}
         description="船橋駅・西船橋駅・新船橋駅・東船橋駅・南船橋駅など、船橋市内の鉄道駅別1日平均乗車人員（乗る人の数）を早見表とランキングで公開。乗降客数（乗る人＋降りる人）は、おおむねこの2倍です。船橋市統計書「I 都市基盤」データより。"
         path="/rail-ridership"
+        noindex
         jsonLd={buildDatasetJsonLd({
           name: "船橋市内 鉄道駅別1日平均乗車人員",
           description: "船橋市統計書「I 都市基盤」に掲載の、市内35駅×事業者の1日平均乗車人員（定期・定期外）の推移データ。",
@@ -58,7 +59,7 @@ export default function RailRidership({ ranking, combined, growth, totalSeries, 
       />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">
           船橋市 鉄道駅別 乗車人員（利用者数）ランキング
         </h1>
@@ -169,14 +170,14 @@ export default function RailRidership({ ranking, combined, growth, totalSeries, 
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">全駅×事業者 合計乗車人員の推移</SectionLabel>
+          <SectionLabel code="図1">全駅×事業者 合計乗車人員の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={totalSeries} seriesLabel="合計乗車人員" unit="人/日" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">{"駅別ランキング（駅名で合算、令和6年度）"}</SectionLabel>
+          <SectionLabel code="図2">{"駅別ランキング（駅名で合算、令和6年度）"}</SectionLabel>
           <p className="mb-3 text-xs text-ink-soft">
             西船橋・船橋・北習志野は複数事業者を合算した数値です。
           </p>
@@ -186,14 +187,14 @@ export default function RailRidership({ ranking, combined, growth, totalSeries, 
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.3">{"駅×事業者別ランキング（令和6年度、上位15）"}</SectionLabel>
+          <SectionLabel code="図3">{"駅×事業者別ランキング（令和6年度、上位15）"}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={rankingChartData} unit="人/日" topN={15} />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.4">{"伸び率ランキング（令和2→6年度、上位10）"}</SectionLabel>
+          <SectionLabel code="図4">{"伸び率ランキング（令和2→6年度、上位10）"}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart
               data={growth.map((g) => ({ label: g.label, count: +g.rate.toFixed(1) }))}
@@ -204,7 +205,7 @@ export default function RailRidership({ ranking, combined, growth, totalSeries, 
         </div>
 
         <div className="mt-10">
-          <SectionLabel code="FIG.5">定期券利用率ランキング（令和6年度）</SectionLabel>
+          <SectionLabel code="図5">定期券利用率ランキング（令和6年度）</SectionLabel>
           <p className="mb-3 max-w-2xl text-xs text-ink-soft">
             定期券利用者の割合が高い駅ほど通勤・通学利用が中心、低い駅ほどレジャー・不定期利用が多い傾向にあります。
           </p>

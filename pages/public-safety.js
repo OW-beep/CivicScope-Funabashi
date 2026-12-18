@@ -45,10 +45,10 @@ export default function PublicSafety({
 }) {
   return (
     <>
-      <Seo title={`治安・救急 ダッシュボード｜${siteConfig.name}`} description="船橋市の刑法犯認知件数と救急出動件数の推移を可視化したダッシュボードです（船橋市統計書「Q 警察及び消防」より）。" path="/public-safety" />
+      <Seo title={`治安・救急 ダッシュボード｜${siteConfig.name}`} description="船橋市の刑法犯認知件数と救急出動件数の推移を可視化したダッシュボードです（船橋市統計書「Q 警察及び消防」より）。" path="/public-safety" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">治安・救急 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市統計書「Q 警察及び消防」に収録されている刑法犯認知件数（資料：千葉県警察本部）と
@@ -107,28 +107,28 @@ export default function PublicSafety({
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">刑法犯認知件数の推移</SectionLabel>
+          <SectionLabel code="図1">刑法犯認知件数の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={crimeSeries} seriesLabel="刑法犯認知件数" unit="件" periodLabel="年" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">{`罪種大分類別の内訳（${crimeComposition.period}）`}</SectionLabel>
+          <SectionLabel code="図2">{`罪種大分類別の内訳（${crimeComposition.period}）`}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={crimeComposition.data} unit="件" topN={10} />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.3">救急出動件数の推移</SectionLabel>
+          <SectionLabel code="図3">救急出動件数の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={ambulanceSeries} seriesLabel="救急出動件数" unit="件" periodLabel="年" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.4">{`救急出動 事故種別の内訳（${ambulanceComposition.period}）`}</SectionLabel>
+          <SectionLabel code="図4">{`救急出動 事故種別の内訳（${ambulanceComposition.period}）`}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={ambulanceComposition.data} unit="件" topN={11} />
           </ChartErrorBoundary>

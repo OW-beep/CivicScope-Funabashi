@@ -2,23 +2,23 @@ import Link from "next/link";
 import { CATEGORY_LIST, CATEGORY_CLASSES } from "../data/categories";
 
 // カテゴリごとの紹介ボックス。アイコンがふわっと上下に浮かぶアニメーション付きで、
-// トップページのタグ一覧（ヒーロー内のカテゴリピル）のすぐ下にセクションとして表示する。
+// トップページの新着記事の下にセクションとして表示する。飛び先は記事タグページ。
 // 各カテゴリの説明文はここに直書きしている（description.jsのような別ファイルに
 // 分けるほどの分量ではないため）。
 const DESCRIPTIONS = {
-  life: "人口・財政・福祉など、暮らしの土台になる数字を集めました。",
-  kids: "子育て・保育・学校など、子どもにまつわる船橋市のデータです。",
-  town: "公園や町会・自治会など、まちと環境に関する数字です。",
-  transit: "駅別の乗車人員やバスの利用状況など、船橋の交通データです。",
-  safety: "防災・食品衛生など、安心・安全に関わる数字をまとめました。",
-  social: "雇用や女性参画など、社会とのつながりに関するデータです。"
+  life: "転入届・ごみ・マイナンバーなど、暮らしの手続きと期限をまとめました。",
+  kids: "保育園・学童・入学など、子育ての申込期限と窓口をまとめました。",
+  town: "町会・自治会や公園など、地域の暮らしに関する記事です。",
+  transit: "駅や住まい選びなど、交通と住まいに関する記事です。",
+  safety: "避難場所や防災情報の登録など、安心・安全の備えをまとめました。",
+  social: "税金・財政・市政など、行政のしくみに関する記事です。"
 };
 
 export default function CategoryIntroBoxes() {
   return (
     <section className="border-t border-ink/10 bg-white/60">
       <div className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Category</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">カテゴリ</p>
         <h2 className="mt-2 font-display text-2xl font-bold text-ink">カテゴリで探す</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {CATEGORY_LIST.map((cat, i) => {
@@ -26,7 +26,7 @@ export default function CategoryIntroBoxes() {
             return (
               <Link
                 key={cat.key}
-                href={`#cat-${cat.key}`}
+                href={`/articles/tag/${encodeURIComponent(cat.articleTag)}`}
                 className="group flex flex-col items-center rounded-2xl bg-white p-6 text-center shadow-pop transition-transform hover:-translate-y-1"
               >
                 <span

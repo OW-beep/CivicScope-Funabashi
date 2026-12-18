@@ -57,10 +57,10 @@ export default function Welfare({
 }) {
   return (
     <>
-      <Seo title={`生活保護（被保護世帯） ダッシュボード｜${siteConfig.name}`} description="船橋市の生活保護（被保護世帯）の世帯数推移と、世帯人員別の内訳を可視化したダッシュボードです。" path="/welfare" />
+      <Seo title={`生活保護（被保護世帯） ダッシュボード｜${siteConfig.name}`} description="船橋市の生活保護（被保護世帯）の世帯数推移と、世帯人員別の内訳を可視化したダッシュボードです。" path="/welfare" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">生活保護（被保護世帯） ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市の生活保護（被保護世帯）データをもとに、世帯数の推移と世帯人員別の内訳を可視化しています。
@@ -108,21 +108,21 @@ export default function Welfare({
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">被保護世帯数の推移</SectionLabel>
+          <SectionLabel code="図1">被保護世帯数の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={series} seriesLabel="被保護世帯数" unit="世帯" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">{`世帯人員別の内訳（${composition.period}）`}</SectionLabel>
+          <SectionLabel code="図2">{`世帯人員別の内訳（${composition.period}）`}</SectionLabel>
           <ChartErrorBoundary>
             <CategoryBarChart data={composition.data} unit="世帯" topN={10} />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.3">1人世帯が占める割合の推移</SectionLabel>
+          <SectionLabel code="図3">1人世帯が占める割合の推移</SectionLabel>
           <p className="mb-3 text-xs text-ink-soft">
             被保護世帯のうち、単身（1人）世帯が占める割合の変化です。全国的に指摘される高齢単身世帯の増加傾向と
             照らし合わせて見ることができます。
@@ -154,7 +154,7 @@ export default function Welfare({
         {/* --- 保護率（船橋市・千葉県・全国の比較） --------------------------- */}
         {protectionRateInsights ? (
           <div className="mt-14 border-t border-ink/10 pt-10">
-            <SectionLabel code="FIG.RATE">保護率の比較（船橋市・千葉県・全国）</SectionLabel>
+            <SectionLabel code="図RATE">保護率の比較（船橋市・千葉県・全国）</SectionLabel>
             <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
               保護率（人口1,000人あたりの被保護人員数）は、人口規模の異なる地域同士でも比較しやすい
               指標です。船橋市・千葉県（千葉市除く）・全国の保護率を比較します。
@@ -216,7 +216,7 @@ export default function Welfare({
         {/* --- 相談・開始・廃止の推移 --------------------------------------- */}
         {consultationInsights ? (
           <div className="mt-14 border-t border-ink/10 pt-10">
-            <SectionLabel code="FIG.FLOW">相談・開始・廃止の推移</SectionLabel>
+            <SectionLabel code="図FLOW">相談・開始・廃止の推移</SectionLabel>
             <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
               被保護世帯数は「開始（新たに保護を受け始めた世帯）」と「廃止（保護を受けなくなった
               世帯）」の差し引きで増減します。この"入り口と出口"の動きを見てみます。
@@ -250,7 +250,7 @@ export default function Welfare({
               </ChartErrorBoundary>
             </div>
             <div className="mt-6 border border-ink/10 bg-white/60 p-5">
-              <SectionLabel code="FIG.FLOW2">{`開始世帯数 と 廃止世帯数（${startEndComposition.period}）`}</SectionLabel>
+              <SectionLabel code="図FLOW2">{`開始世帯数 と 廃止世帯数（${startEndComposition.period}）`}</SectionLabel>
               <ChartErrorBoundary>
                 <CategoryBarChart data={startEndComposition.data} unit="世帯" topN={2} />
               </ChartErrorBoundary>

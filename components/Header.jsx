@@ -4,66 +4,32 @@ import ScopeMark from "./ScopeMark";
 import { siteConfig } from "../data/siteConfig";
 import { CATEGORY_CLASSES } from "../data/categories";
 
-// ダッシュボードが増えてきたため、トップレベルには出さずドロップダウンにまとめている。
-// カテゴリごとにグループ化し、複数列で表示することで、縦に長くなりすぎないようにしている。
 // category は data/categories.js のカラー定義に対応するキー（カテゴリカラーのドットに使用）。
+// 補助資料（ダッシュボード）は、用事に直結する代表だけをドロップダウンに出す。
+// その他は /guide（数字ダッシュボード案内）から辿れる。
 const DASHBOARD_GROUPS = [
+  {
+    label: "子育て・教育",
+    category: "kids",
+    items: [
+      { href: "/nursery-vacancy", label: "保育園 空き・ボーダー一覧" },
+      { href: "/childcare", label: "保育園" }
+    ]
+  },
+  {
+    label: "まち・安全",
+    category: "town",
+    items: [
+      { href: "/chokai", label: "町会・自治会" },
+      { href: "/disaster-prevention", label: "防災" }
+    ]
+  },
   {
     label: "人口・くらし",
     category: "life",
     items: [
       { href: "/dashboard", label: "人口" },
-      { href: "/senior-housing", label: "高齢者向け住宅" },
-      { href: "/welfare", label: "生活保護" },
-      { href: "/finance", label: "財政" },
-      { href: "/citizen-consultation", label: "市民相談" }
-    ]
-  },
-  {
-    label: "子育て・教育",
-    category: "kids",
-    items: [
-      { href: "/children", label: "子ども・子育て" },
-      { href: "/schools", label: "学校" },
-      { href: "/childcare", label: "保育園" }
-    ]
-  },
-  {
-    label: "まち・環境",
-    category: "town",
-    items: [
-      { href: "/parks", label: "公園・広場" },
-      { href: "/area-map", label: "エリアマップ" },
-      { href: "/district-explorer", label: "地区マップ" },
-      { href: "/chokai", label: "町会・自治会" },
-      { href: "/dog-registration", label: "犬の登録" },
-      { href: "/library", label: "図書館" }
-    ]
-  },
-  {
-    label: "交通",
-    category: "transit",
-    items: [
-      { href: "/rail-ridership", label: "鉄道駅別乗車人員" },
-      { href: "/bus-ridership", label: "バス運輸状況" }
-    ]
-  },
-  {
-    label: "安全・衛生",
-    category: "safety",
-    items: [
-      { href: "/public-safety", label: "治安・救急" },
-      { href: "/disaster-prevention", label: "防災" },
-      { href: "/food-businesses", label: "食品営業施設" },
-      { href: "/life-sanitation", label: "生活衛生施設" }
-    ]
-  },
-  {
-    label: "社会参画",
-    category: "social",
-    items: [
-      { href: "/gender-participation", label: "女性参画" },
-      { href: "/employment", label: "雇用・求人" }
+      { href: "/guide", label: "数字ダッシュボード案内（すべて）" }
     ]
   }
 ];
@@ -71,8 +37,7 @@ const DASHBOARD_GROUPS = [
 const NAV_SECONDARY = [
   { href: "/articles", label: "解説記事" },
   { href: "/collections", label: "暮らしの手続き" },
-  { href: "/about", label: "About" },
-  { href: "/advertise", label: "広告掲載" }
+  { href: "/about", label: "About" }
 ];
 
 function SearchIcon({ className = "h-4 w-4" }) {

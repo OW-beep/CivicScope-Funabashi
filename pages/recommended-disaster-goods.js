@@ -63,10 +63,11 @@ export default function RecommendedDisasterGoods({ itemsWithRakuten }) {
         title={`船橋市民のための防災グッズの選び方｜${siteConfig.name}`}
         description="船橋市の防災データ（火災件数・避難場所の分布など）を踏まえて、家庭で備えておきたい防災グッズの選び方を解説します。"
         path="/recommended-disaster-goods"
+        noindex
       />
 
       <section className="mx-auto max-w-3xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Guide</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">解説</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">船橋市民のための防災グッズの選び方</h1>
 
         {/* Amazonアソシエイト・プログラム運営規約で定められた開示文言。
@@ -120,7 +121,7 @@ export default function RecommendedDisasterGoods({ itemsWithRakuten }) {
         </div>
 
         <div className="mt-12 border-t border-ink/10 pt-8">
-          <SectionLabel code="NOTE">この記事について</SectionLabel>
+          <SectionLabel code="注記">この記事について</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             本記事は船橋市や船橋市消防局の公式な推奨物資ではなく、CivicScope船橋編集部が一般的な防災の考え方をもとに
             独自にまとめたものです。持病・乳幼児・高齢者・ペットの有無など、ご家庭の事情に応じて必要な物資は異なります。

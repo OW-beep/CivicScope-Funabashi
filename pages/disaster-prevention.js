@@ -148,7 +148,7 @@ export default function DisasterPrevention({
       <Seo title={`防災 ダッシュボード｜${siteConfig.name}`} description="船橋市内の避難場所・避難所・帰宅困難者支援施設・AED設置施設・公衆無線LANの位置を地図で重ねて可視化した防災ダッシュボードです。" path="/disaster-prevention" />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">防災 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの避難場所・避難所・帰宅困難者支援施設・AED設置施設・公衆無線LANのデータを、
@@ -178,7 +178,7 @@ export default function DisasterPrevention({
 
             {layers.length ? (
               <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.1">防災・生活インフラマップ</SectionLabel>
+                <SectionLabel code="図1">防災・生活インフラマップ</SectionLabel>
                 <ChartErrorBoundary>
                   <FacilityMap
                     layers={layers}
@@ -195,7 +195,7 @@ export default function DisasterPrevention({
 
             {layers.length ? (
               <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.1B">実際の地図で見る（試験提供）</SectionLabel>
+                <SectionLabel code="図1B">実際の地図で見る（試験提供）</SectionLabel>
                 <p className="mb-3 text-xs text-ink-soft">
                   OpenStreetMapの実際の地図の上に、施設の位置を表示しています。ドラッグで移動、スクロールで拡大・縮小、
                   地点をクリックするとその場所に近づきます。
@@ -216,7 +216,7 @@ export default function DisasterPrevention({
 
             {hazardBreakdown.length ? (
               <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.2">対応している災害種別ごとの件数</SectionLabel>
+                <SectionLabel code="図2">対応している災害種別ごとの件数</SectionLabel>
                 <p className="mb-3 text-xs text-ink-soft">
                   避難場所・避難所のデータに含まれる、災害種別ごとの「対応可否」フラグを集計したものです。
                 </p>
@@ -239,7 +239,7 @@ export default function DisasterPrevention({
 
             {/* --- AEDの効果（総務省消防庁データ） -------------------------- */}
             <div className="mt-10 border-t border-ink/10 pt-8">
-              <SectionLabel code="FIG.3">AEDが使われた場合の生存率・社会復帰率（全国データ）</SectionLabel>
+              <SectionLabel code="図3">AEDが使われた場合の生存率・社会復帰率（全国データ）</SectionLabel>
               <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
                 上の地図に含まれるAED設置施設は、実際に使われた場合どれくらい効果があるのでしょうか。
                 総務省消防庁「令和6年版 消防白書」（令和5年中の全国データ）によると、一般市民が目撃した

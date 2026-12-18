@@ -89,11 +89,10 @@ export default function Parks({
       <Seo
         title={`公園・広場 ダッシュボード｜${siteConfig.name}`}
         description="船橋市内の小規模な広場と特色のある公園の一覧を検索できるダッシュボードです。"
-        path="/parks"
-      />
+        path="/parks" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">公園・広場 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログ「{datasets.plazas.label}」「{datasets.featuredParks.label}」
@@ -127,7 +126,7 @@ export default function Parks({
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">広場の開設年代別の内訳</SectionLabel>
+          <SectionLabel code="図1">広場の開設年代別の内訳</SectionLabel>
           <div className="mt-4 space-y-2">
             {plazaSummary.byDecade.map((row) => (
               <div key={row.label} className="flex items-center gap-3">
@@ -162,7 +161,7 @@ export default function Parks({
 
         {mapPoints.length > 0 && (
           <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-            <SectionLabel code="MAP.1">広場・公園マップ（実地図）</SectionLabel>
+            <SectionLabel code="地図1">広場・公園マップ（実地図）</SectionLabel>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
               広場は名称に含まれる町丁目名を国土地理院の住所検索APIで座標化しています（住所欄が無い
               ため、ピンの位置は広場そのものの正確な地点ではなく町丁目レベルのおおよその位置です）。
@@ -202,7 +201,7 @@ export default function Parks({
 
 
         <div className="mt-10">
-          <SectionLabel code="TABLE.1">{`広場 一覧（${plazaSummary.count}箇所、検索可）`}</SectionLabel>
+          <SectionLabel code="表1">{`広場 一覧（${plazaSummary.count}箇所、検索可）`}</SectionLabel>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
             町丁目の名前を入れて、近くの広場を探すのに便利です。多くは遊具・トイレのない、
             ごく身近な小さな遊び場です。
@@ -219,7 +218,7 @@ export default function Parks({
         </div>
 
         <div className="mt-14">
-          <SectionLabel code="TABLE.2">特色のある公園 一覧（検索可）</SectionLabel>
+          <SectionLabel code="表2">特色のある公園 一覧（検索可）</SectionLabel>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
             遊具やスポーツ施設が充実した、比較的規模の大きい公園の一覧です。テニスコートや野球場
             などの運動施設の有無も確認できます。

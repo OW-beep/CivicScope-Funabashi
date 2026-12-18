@@ -1,35 +1,16 @@
 import { siteConfig } from "../data/siteConfig";
-import { articles, getAllTags, tagToSlug } from "../data/articles";
+import { articles } from "../data/articles";
 import { noindexArticles } from "../data/noindexArticles";
 
 const STATIC_PATHS = [
   "",
   "/dashboard",
-  "/children",
-  "/senior-housing",
-  "/welfare",
-  "/public-safety",
-  "/finance",
-  "/gender-participation",
-  "/employment",
-  "/citizen-consultation",
-  "/parks",
-  "/library",
-  "/area-map",
-  "/district-explorer",
-  "/rail-ridership",
-  "/bus-ridership",
   "/childcare",
   "/nursery-vacancy",
   "/chokai",
-  "/food-businesses",
-  "/life-sanitation",
   "/disaster-prevention",
-  "/dog-registration",
-  "/recommended-disaster-goods",
   "/articles",
   "/collections",
-  "/advertise",
   "/guide",
   "/data-methodology",
   "/about",
@@ -46,10 +27,11 @@ function generateSitemap() {
     loc: `${siteConfig.url}/articles/${a.slug}`,
     lastmod: a.updated || a.date
   }));
-  const tagUrls = getAllTags().map(({ tag }) => ({
-    loc: `${siteConfig.url}/articles/tag/${tagToSlug(tag)}`
-  }));
-  const urls = [...staticUrls, ...articleUrls, ...tagUrls];
+  // タグ別アーカイブ（/articles/tag/*）は sitemap に入れない。
+  // 記事一覧の並び替えにすぎず、記事数が少ないタグは薄いアーカイブになるため。
+  // 内部リンク（記事一覧・サイトマップページ）からは辿れるので発見性は保たれる。
+  // 記事数5本未満のタグページ自体にも noindex を付けている（pages/articles/tag/[tag].js）。
+  const urls = [...staticUrls, ...articleUrls];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

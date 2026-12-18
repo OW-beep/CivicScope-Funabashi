@@ -28,10 +28,10 @@ function fmt(n) {
 export default function Employment({ ratioSeries, offersSeries, seekersSeries, insights }) {
   return (
     <>
-      <Seo title={`雇用・求人 ダッシュボード｜${siteConfig.name}`} description="船橋公共職業安定所管内の有効求人倍率・新規求人数・新規求職申込件数の推移を可視化したダッシュボードです（船橋市統計書「L 労働」より）。" path="/employment" />
+      <Seo title={`雇用・求人 ダッシュボード｜${siteConfig.name}`} description="船橋公共職業安定所管内の有効求人倍率・新規求人数・新規求職申込件数の推移を可視化したダッシュボードです（船橋市統計書「L 労働」より）。" path="/employment" noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">雇用・求人 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市統計書「L 労働」（資料：千葉労働局）をもとに、有効求人倍率・新規求人数・新規求職申込件数の
@@ -89,21 +89,21 @@ export default function Employment({ ratioSeries, offersSeries, seekersSeries, i
         ) : null}
 
         <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.1">有効求人倍率の推移（年度平均）</SectionLabel>
+          <SectionLabel code="図1">有効求人倍率の推移（年度平均）</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={ratioSeries} seriesLabel="有効求人倍率" unit="倍" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.2">新規求人数の推移</SectionLabel>
+          <SectionLabel code="図2">新規求人数の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={offersSeries} seriesLabel="新規求人数" unit="件" periodLabel="年度" />
           </ChartErrorBoundary>
         </div>
 
         <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-          <SectionLabel code="FIG.3">新規求職申込件数の推移</SectionLabel>
+          <SectionLabel code="図3">新規求職申込件数の推移</SectionLabel>
           <ChartErrorBoundary>
             <PopulationChart data={seekersSeries} seriesLabel="新規求職申込件数" unit="件" periodLabel="年度" />
           </ChartErrorBoundary>

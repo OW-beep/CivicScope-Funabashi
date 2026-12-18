@@ -123,24 +123,11 @@ const bySlug = {
   "funabashi-firefly-viewing-guide": { heading: "夏の夜のお出かけに", keyword: "虫よけ アウトドア" }
 };
 
-// 「関連グッズ（PR）」を出すのは、暮らし・お出かけ系で、記事の話題と商品が自然につながる記事だけ。
-// 手続き・福祉・防災・医療系の記事には出さない（2026-12-12 AdSense改善で間引き：公開37本→12本）。
-// 人口・財政・政治・統計の記事のように、商品が自然に結びつかない記事にも出さない。
-// 広告が主役の「薄いページ」に見えないようにするための方針です。
-const ENABLED_SLUGS = new Set([
-  "what-is-open-data-funabashi",
-  "parks-guide",
-  "funabashi-nashi-pears-guide",
-  "sanbanze-tidal-flat-guide",
-  "funabashi-firefly-viewing-guide",
-  "funabashi-agriculture-output-guide",
-  "funabashi-fishery-guide",
-  "funabashi-daijingu-hatsumode-guide",
-  "funabashi-hot-days-guide",
-  "funabashi-garbage-rules-guide",
-  "waste-recycling-guide",
-  "vacant-homes-guide"
-]);
+// 「関連グッズ（PR）」枠は、AdSense承認までは全記事で表示しない
+// （2026-12-17 改善ラウンド4で12本→0本。収益化先行の印象を消すため）。
+// 承認後に再開する場合は、暮らし・お出かけ系で記事の話題と商品が
+// 自然につながる記事だけをここに追加する。
+const ENABLED_SLUGS = new Set([]);
 
 // 該当しない記事は null を返す（記事ページ側で、PR枠を表示しない）。
 export function getArticleAffiliate(slug) {

@@ -105,7 +105,7 @@ export default function ArticlePage({ article, relatedArticles, affiliate }) {
         <h1 className="mt-2 font-display text-3xl leading-snug text-ink md:text-4xl">{article.title}</h1>
         <ArticleByline date={article.date} updated={article.updated} className="mt-3" />
 
-        <ArticleThumbnail tag={article.tag} slug={article.slug} title={article.title} className="mt-6 h-48 w-full rounded-2xl shadow-pop" />
+        <ArticleThumbnail tag={article.tag} slug={article.slug} title={article.title} showTitle={false} className="mt-6 h-48 w-full rounded-2xl shadow-pop" />
 
         <ShareButtons title={article.title} url={`${siteConfig.url}/articles/${article.slug}`} className="mt-5" />
 

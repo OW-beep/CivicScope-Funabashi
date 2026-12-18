@@ -200,7 +200,7 @@ export default function Childcare({
       <Seo title={`保育園 ダッシュボード｜${siteConfig.name}`} description="船橋市の保育施設（保育所・認定こども園・小規模保育事業など）の定員数・入所児童数・待機数の推移を可視化したダッシュボードです。" path="/childcare" />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">保育園 ダッシュボード</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市オープンデータカタログの「{datasets.childcareCapacity.label}」をもとに、
@@ -254,7 +254,7 @@ export default function Childcare({
             ) : null}
 
             <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-              <SectionLabel code="FIG.1">定員数・入所児童数の推移（合計）</SectionLabel>
+              <SectionLabel code="図1">定員数・入所児童数の推移（合計）</SectionLabel>
               <ChartErrorBoundary>
                 <PopulationChart data={capacitySeries} seriesLabel="定員数" unit="人" periodLabel="年度" />
               </ChartErrorBoundary>
@@ -264,7 +264,7 @@ export default function Childcare({
             </div>
 
             <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-              <SectionLabel code="FIG.2">待機数の推移（合計）</SectionLabel>
+              <SectionLabel code="図2">待機数の推移（合計）</SectionLabel>
               <ChartErrorBoundary>
                 <PopulationChart data={waitingSeries} seriesLabel="待機数" unit="人" periodLabel="年度" />
               </ChartErrorBoundary>
@@ -272,7 +272,7 @@ export default function Childcare({
 
             {latestFacilities.length ? (
               <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.3">{`区分別 施設数（${insights.latest.label}）`}</SectionLabel>
+                <SectionLabel code="図3">{`区分別 施設数（${insights.latest.label}）`}</SectionLabel>
                 <ChartErrorBoundary>
                   <CategoryBarChart data={latestFacilities} unit="施設" topN={5} />
                 </ChartErrorBoundary>
@@ -281,7 +281,7 @@ export default function Childcare({
 
             {latestWaiting.length ? (
               <div className="mt-8 border border-ink/10 bg-white/60 p-5">
-                <SectionLabel code="FIG.4">{`区分別 待機数（${insights.latest.label}）`}</SectionLabel>
+                <SectionLabel code="図4">{`区分別 待機数（${insights.latest.label}）`}</SectionLabel>
                 <ChartErrorBoundary>
                   <CategoryBarChart data={latestWaiting} unit="人" topN={5} />
                 </ChartErrorBoundary>
@@ -317,7 +317,7 @@ export default function Childcare({
 
         {/* --- 一時預かり利用状況 ------------------------------------------ */}
         <div className="mt-14 border-t border-ink/10 pt-10">
-          <SectionLabel code="FIG.5">一時預かり利用状況の推移</SectionLabel>
+          <SectionLabel code="図5">一時預かり利用状況の推移</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             保護者の通院・リフレッシュなどの際に一時的に子どもを預けられる「一時預かり事業」の、
             年間利用者数の推移です（{datasets.temporaryCare.description}）。
@@ -366,7 +366,7 @@ export default function Childcare({
 
         {/* --- 病児保育利用者数 ------------------------------------------- */}
         <div className="mt-14">
-          <SectionLabel code="FIG.6">病児保育利用者数の推移</SectionLabel>
+          <SectionLabel code="図6">病児保育利用者数の推移</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             子どもが病気の際に一時的に預かる「病児保育」の、年間利用者数の推移です（
             {datasets.sickChildcare.description}）。
@@ -411,7 +411,7 @@ export default function Childcare({
 
         {/* --- 出産・子育て応援ギフト給付実績 --------------------------------- */}
         <div className="mt-14">
-          <SectionLabel code="FIG.7">出産・子育て応援ギフト給付実績</SectionLabel>
+          <SectionLabel code="図7">出産・子育て応援ギフト給付実績</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             国の出産・子育て応援交付金にもとづき、船橋市が実施している「出産・子育て応援ギフト」の
             給付件数です（{birthChildcareSupportSource.description}）。このデータセットは検索可能な
@@ -445,7 +445,7 @@ export default function Childcare({
 
         {facilityMapPoints.length > 0 && (
           <div className="mt-14 border border-ink/10 bg-white/60 p-5">
-            <SectionLabel code="MAP">公立保育所マップ（実地図・3D建物表示）</SectionLabel>
+            <SectionLabel code="地図">公立保育所マップ（実地図・3D建物表示）</SectionLabel>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
               施設名でOpenStreetMap（Nominatim）を検索して座標化できた公立保育所を、実際の地図上に
               表示しています。このデータセットには住所欄が無いため施設名だけを頼りに検索しており、
@@ -466,7 +466,7 @@ export default function Childcare({
         {/* --- 保育所ごとの周辺環境 ----------------------------------------- */}
         {nearbyFacilityCounts.length > 0 && (
           <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-            <SectionLabel code="MAP.2">保育所ごとの周辺環境（徒歩10分圏）</SectionLabel>
+            <SectionLabel code="地図2">保育所ごとの周辺環境（徒歩10分圏）</SectionLabel>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
               各保育所から概ね徒歩10分（直線距離800m）圏内にある公園・広場、図書館、避難所の件数です。
               道なりの実際の徒歩時間ではなく直線距離での概算のため、目安としてご覧ください。
@@ -499,7 +499,7 @@ export default function Childcare({
 
         {/* --- 公立保育所一覧 --------------------------------------------- */}
         <div className="mt-14">
-          <SectionLabel code="TABLE">公立保育所一覧（施設詳細）</SectionLabel>
+          <SectionLabel code="表">公立保育所一覧（施設詳細）</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             市内27の公立保育所について、定員・建物構造・敷地面積・延床面積・増改築の履歴を一覧できます。
           </p>

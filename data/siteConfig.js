@@ -4,15 +4,15 @@ export const siteConfig = {
   name: "CivicScope Funabashi",
   nameJa: "シビックスコープ船橋",
   shortName: "CivicScope",
-  tagline: "船橋市のオープンデータを、暮らしの解像度に変える。",
+  tagline: "船橋市の手続きと暮らしを、期限と窓口から解決する。",
   description:
-    "船橋市が公開するオープンデータ（BODIK ODCS）をもとに人口動向や地域情報を独自に整理・分析しつつ、まちの魅力も合わせて発信する非公式の市民向けメディアです。",
+    "船橋市で暮らす人のための手続き・生活ガイドです。転入届、マイナンバー、ごみ、保育園・学童、介護など、期限と窓口が決まっている用事を、市の公式情報をもとに「いつまでに・どこで・何を持っていくか」まで整理します。人口や町会などの数字は、判断の材料として補助的に添えています。船橋市公式サイトではありません。",
   url: "https://civic-scope-funabashi.vercel.app", // 独自ドメイン取得時はここを書き換えてください
   adsensePublisherId: "pub-4630812027939211",
   // AdSenseの審査に通るまでは広告枠自体を非表示にする。審査通過後にtrueへ。
   adsEnabled: false,
   googleSiteVerification: "KYZp6leIoJkmXQipodIUtUhXTopgEfgqFiQ7eJZuRZA",
-  contactEmail: "civicscope.funabashi@gmail.com",
+  contactEmail: "openwave25@gmail.com",
   locale: "ja_JP",
   twitter: "", // 運用するなら @xxxx を入れる
   city: "船橋市",

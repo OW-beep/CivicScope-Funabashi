@@ -93,10 +93,10 @@ export default function DistrictExplorer({ districts, boundary, error, livabilit
         title={`地区マップ｜${siteConfig.name}`}
         description="船橋市内の町丁目ごとに、広場・公園・保育所などの施設分布をクリックして確認できる地区マップです。"
         path="/district-explorer"
-      />
+       noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Dashboard</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">ダッシュボード</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">地区マップ（試験提供）</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           町丁目の円をクリックすると、その地区にある広場・公園・保育所・生活衛生施設・食品営業施設の
@@ -114,7 +114,7 @@ export default function DistrictExplorer({ districts, boundary, error, livabilit
           <DataUnavailableNotice message={error} />
         ) : districts.length ? (
           <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-            <SectionLabel code="MAP">町丁目別 施設分布</SectionLabel>
+            <SectionLabel code="地図">町丁目別 施設分布</SectionLabel>
             <TownBubbleMap points={districts} boundary={boundary} unit="件" renderDetail={(active) => <DistrictDetail active={active} />} />
             <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-ink-soft">
               {DISTRICT_METRICS.map((m) => (
@@ -134,7 +134,7 @@ export default function DistrictExplorer({ districts, boundary, error, livabilit
         {/* --- CivicScope船橋 独自集計：施設充実度ランキング --------------------- */}
         {livabilityRanking.length > 0 && (
           <div className="mt-10 border border-ink/10 bg-white/60 p-5">
-            <SectionLabel code="RANK">町丁目別 施設充実度ランキング（CivicScope船橋 独自集計）</SectionLabel>
+            <SectionLabel code="順位">町丁目別 施設充実度ランキング（CivicScope船橋 独自集計）</SectionLabel>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
               広場・公園・保育所・生活衛生施設・食品営業施設の合計件数を、その町丁目の人口で割り、
               「人口1,000人あたりの施設数」に換算したランキングです。単純な件数の合計は人口が多い

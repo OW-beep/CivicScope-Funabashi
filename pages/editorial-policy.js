@@ -68,7 +68,7 @@ export default function EditorialPolicy() {
 
       <section className="mx-auto max-w-2xl px-5 py-14">
         <Breadcrumbs items={crumbs} />
-        <p className="mt-6 font-mono text-xs uppercase tracking-widest text-brass-dark">Editorial Policy</p>
+        <p className="mt-6 font-mono text-xs uppercase tracking-widest text-brass-dark">編集方針</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">編集方針</h1>
         <p className="mt-6 text-[15px] leading-[1.9] text-ink-soft">
           シビックスコープ船橋が、どのように記事をつくり、どのように見直しているかをまとめました。

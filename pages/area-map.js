@@ -59,10 +59,10 @@ export default function AreaMap({ stations, boundary }) {
         title={`船橋市 エリアマップ｜${siteConfig.name}`}
         description="船橋市の実際の行政境界と、3つのエリア（中心市街地・北習志野住宅地・湾岸）を、実際の鉄道乗車人員データをもとにした地図で紹介します。"
         path="/area-map"
-      />
+       noindex />
 
       <section className="mx-auto max-w-5xl px-5 py-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">Area Map</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-brass-dark">エリアマップ</p>
         <h1 className="mt-2 font-display text-3xl text-ink md:text-4xl">船橋市 エリアマップ</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
           船橋市の実際の行政境界と駅の位置関係をもとに、市内を3つのエリアに分けて紹介します。
@@ -92,7 +92,7 @@ export default function AreaMap({ stations, boundary }) {
         </div>
 
         <div className="mt-12 border-t border-ink/10 pt-8">
-          <SectionLabel code="NOTE">この地図について</SectionLabel>
+          <SectionLabel code="注記">この地図について</SectionLabel>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
             背景の輪郭は、国土数値情報（国土交通省）をもとにした船橋市の実際の行政境界です。
             3駅（北習志野・西船橋・南船橋）の位置も、実際の緯度経度をもとに正しい位置関係で
